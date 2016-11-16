@@ -10,15 +10,15 @@
 
 #### Step 1: Preparation / Prerequisites
 
-The following description is based on CommonAPI 3.1.9 and assumes that you use a standard Linux distribution (I tested it with Xubuntu 14.04) and that you have installed git and (CMake >=2.8).
+The following description is tested with CommonAPI 3.1.10 and assumes that you use a standard Linux distribution (I tested it with Xubuntu 14.04) and that you have installed git and (CMake >=2.8). Please note that the  code generatores need the java 8 runtime environment.
 
 #### Step 2: Build the CommonAPI Runtime Library
 
 Start with fetching the source code of CommonAPI:
 
 ```bash
-$ git clone https://github.com/GENIVI/common-api-runtime.git
-Cloning into 'common-api-runtime'...
+$ git clone https://github.com/GENIVI/capicxx-core-runtime.git
+Cloning into 'capicxx-core-runtime'...
 remote: Counting objects: 3959, done.
 remote: Total 3959 (delta 0), reused 0 (delta 0), pack-reused 3959
 Receiving objects: 100% (3959/3959), 3.11 MiB | 1.96 MiB/s, done.
@@ -28,12 +28,12 @@ Checking connectivity... done.
 The CommonAPI runtime library can now be built without any other dependencies:
 
 ```bash
-$ cd common-api-runtime/
+$ cd capicxx-core-runtime/
 $ ls
 AUTHORS  cmake  CMakeLists.txt  CommonAPI.pc.in  commonapi.spec.in  docx  doxygen.in  include  INSTALL  LICENSE  README  src
-<.>/common-api-runtime$ mkdir build
-<.>/common-api-runtime$ cd build
-<.>/common-api-runtime/build$ cmake ..
+<.>/capicxx-core-runtime$ mkdir build
+<.>/capicxx-core-runtime$ cd build
+<.>/capicxx-core-runtime/build$ cmake ..
 -- The C compiler identification is GNU 4.8.2
 -- The CXX compiler identification is GNU 4.8.2
 -- Check for working C compiler: /usr/bin/cc
@@ -45,7 +45,7 @@ AUTHORS  cmake  CMakeLists.txt  CommonAPI.pc.in  commonapi.spec.in  docx  doxyge
 -- Detecting CXX compiler ABI info
 -- Detecting CXX compiler ABI info - done
 -- Project name: libcommonapi
--- This is CMake for Common API C++ Version 3.1.9.
+-- This is CMake for Common API C++ Version 3.1.10.
 -- CMAKE_INSTALL_PREFIX set to: /usr/local
 -- BUILD_SHARED_LIBS is set to value: ON
 -- MAX_LOG_LEVEL is set to value: DEBUG
@@ -61,7 +61,7 @@ AUTHORS  cmake  CMakeLists.txt  CommonAPI.pc.in  commonapi.spec.in  docx  doxyge
 -- Configuring done
 -- Generating done
 -- Build files have been written to: ./build
-<.>/common-api-runtime/build$ make
+<.>/capicxx-core-runtime/build$ make
 Scanning dependencies of target CommonAPI
 [ 10%] Building CXX object CMakeFiles/CommonAPI.dir/src/CommonAPI/Address.cpp.o
 [ 20%] Building CXX object CMakeFiles/CommonAPI.dir/src/CommonAPI/ContainerUtils.cpp.o
@@ -87,15 +87,15 @@ The output in your console should be similar to the extract of my output that it
 Start again with cloning the source code of CommonAPI-D-Bus:
 
 ```bash
-$ git clone https://github.com/GENIVI/common-api-dbus-runtime.git
-Cloning into 'common-api-dbus-runtime'...
+$ git clone https://github.com/GENIVI/capicxx-dbus-runtime.git
+Cloning into 'capicxx-dbus-runtime'...
 remote: Counting objects: 4549, done.
 remote: Total 4549 (delta 0), reused 0 (delta 0), pack-reused 4549
 Receiving objects: 100% (4549/4549), 1.03 MiB | 941.00 KiB/s, done.
 Resolving deltas: 100% (3404/3404), done.
 Checking connectivity... done.
 ```
-The D-Bus runtime library cannot be built without further preparations. The reason is that CommonAPI-D-Bus doesn't use the standard libdbus library and needs a patched version. That means that you must first download, patch and build libdbus before the CommonAPI D-Bus runtime can be built. Let's start (3 of 10 minutes have already passed :simple_smile:). Get and unpack the actual libdbus library:
+The D-Bus runtime library cannot be built without further preparations. The reason is that CommonAPI-D-Bus doesn't use the standard libdbus library but needs a patched version. That means that you must first download, patch and build libdbus before the CommonAPI D-Bus runtime can be built. Let's start (3 of 10 minutes have already passed :simple_smile:). Get and unpack the actual libdbus library:
 
 ```bash
 $ wget http://dbus.freedesktop.org/releases/dbus/dbus-1.10.10.tar.gz
@@ -124,21 +124,21 @@ Now build libdbus with autotools and check if the so library has been created in
 ```
 
 ***
-:exclamation: Build libdbus with autotools. Otherwise you will miss some necessary files when you try to buld CommonAPI D-Bus.
+:exclamation: I recommend to build libdbus with autotools. Otherwise it is possible that you miss some necessary files when you try to buld CommonAPI C++ D-Bus.
 ***
 
 Now it is possible to build the CommonAPI runtime library. Please note that you only use the uninstalled versions of CommonAPI and libdbus. First create the build directory and change to the build directory:
 
 ```bash
-<.>/common-api-dbus-runtime$ mkdir build
-<.>/common-api-dbus-runtime$ cd build
+<.>/capicxx-dbus-runtime$ mkdir build
+<.>/capicxx-dbus-runtime$ cd build
 ```
 For the next step add the path to your D-Bus directory to the actual PKG_CONFIG_PATH environment variable, start CMake and call make as usual:
 
 ```bash
-<.>/common-api-dbus-runtime/build$ export PKG_CONFIG_PATH="<my-dbus-path>/dbus-1.8.20"
-<.>/common-api-dbus-runtime/build$ cmake -DUSE_INSTALLED_COMMONAPI=OFF -DUSE_INSTALLED_DBUS=OFF ..
-<.>/common-api-dbus-runtime/build$ make
+<.>/capicxx-dbus-runtime/build$ export PKG_CONFIG_PATH="<my-dbus-path>/dbus-1.8.20"
+<.>/capicxx-dbus-runtime/build$ cmake -DUSE_INSTALLED_COMMONAPI=OFF -DUSE_INSTALLED_DBUS=OFF ..
+<.>/capicxx-dbus-runtime/build$ make
 ```
 
 If everything was successful (it should be!) you should find libCommonAPI-DBus.so in your build directory. Make sure that there are no empty spaces in the path of your working directory.
@@ -308,13 +308,13 @@ cmake_minimum_required(VERSION 2.8)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread -std=c++0x")
 include_directories(
     src-gen
-    $ENV{RUNTIME_PATH}/common-api-runtime/include
-    $ENV{RUNTIME_PATH}/common-api-dbus-runtime/include
+    $ENV{RUNTIME_PATH}/capicxx-runtime/include
+    $ENV{RUNTIME_PATH}/capicxx-dbus-runtime/include
     $ENV{DBUS_PATH}
 )
 link_directories(
-    $ENV{RUNTIME_PATH}/common-api-runtime/build
-    $ENV{RUNTIME_PATH}/common-api-dbus-runtime/build
+    $ENV{RUNTIME_PATH}/capicxx-runtime/build
+    $ENV{RUNTIME_PATH}/capicxx-dbus-runtime/build
     $ENV{DBUS_PATH}/dbus/.libs
 )
 add_executable(HelloWorldClient
