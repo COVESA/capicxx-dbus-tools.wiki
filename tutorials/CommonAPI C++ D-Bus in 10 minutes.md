@@ -124,7 +124,7 @@ Now build libdbus with autotools and check if the so library has been created in
 ```
 
 ***
-:exclamation: I recommend to build libdbus with autotools. Otherwise it is possible that you miss some necessary files when you try to buld CommonAPI C++ D-Bus.
+:exclamation: I recommend to build libdbus with autotools. Otherwise it is possible that you miss some necessary files when you try to build CommonAPI C++ D-Bus.
 ***
 
 Now it is possible to build the CommonAPI runtime library. Please note that you only use the uninstalled versions of CommonAPI and libdbus. First create the build directory and change to the build directory:
