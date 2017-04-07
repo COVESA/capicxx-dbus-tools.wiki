@@ -1,16 +1,20 @@
 ## CommonAPI C++ in 10 minutes (with D-Bus)
 
 ### Table of contents
-[Step 1: Preparation / Prerequisites](#Step 1: Preparation / Prerequisites)
-[Step 2: Build the CommonAPI Runtime Library](#Step 2: Build the CommonAPI Runtime Library)
-[Step 3: Build the CommonAPI D-Bus Runtime Library](#Step 3: Build the CommonAPI D-Bus Runtime Library)
-[Step 4: Write the Franca file and generate code](#Step 4: Write the Franca file and generate code)
-[Step 5: Write the client and the service application](#Step 5: Write the client and the service application)
-[Step 6: Build and run](#Step 6: Build and run)
+[Step 1: Preparation / Prerequisites](#step1)  
+[Step 2: Build the CommonAPI Runtime Library](#step2)  
+[Step 3: Build the CommonAPI D-Bus Runtime Library](#step3)  
+[Step 4: Write the Franca file and generate code](#step4)  
+[Step 5: Write the client and the service application](#step5)  
+[Step 6: Build and run](#step6)  
+
+<a name="step1"/>
 
 #### Step 1: Preparation / Prerequisites
 
 The following description is tested with CommonAPI 3.1.10 and assumes that you use a standard Linux distribution (I tested it with Xubuntu 14.04) and that you have installed git and (CMake >=2.8). Please note that the  code generatores need the java 8 runtime environment.
+
+<a name="step2"/>
 
 #### Step 2: Build the CommonAPI Runtime Library
 
@@ -82,6 +86,8 @@ The output in your console should be similar to the extract of my output that it
 :exclamation: The CommonAPI runtime library can be installed to /usr/local (or any other directory if you set the installation prefix) by calling make install. But I assume that in most of the cases this is not wanted; therefore this description explains the procedure completely without any installations.
 ***
 
+<a name="step3"/>
+
 #### Step 3: Build the CommonAPI D-Bus Runtime Library
 
 Start again with cloning the source code of CommonAPI-D-Bus:
@@ -143,6 +149,8 @@ For the next step add the path to your D-Bus directory to the actual PKG_CONFIG_
 
 If everything was successful (it should be!) you should find libCommonAPI-DBus.so in your build directory. Make sure that there are no empty spaces in the path of your working directory.
 
+<a name="step4"/>
+
 #### Step 4: Write the Franca file and generate code
 
 After all these preparations we start seriously to write a true CommonAPI application (more precisely two applications). We want to write one service which offers the method sayHello and one client which calls this method. For CommonAPI services the description of offered interfaces is done by means of Franca IDL. Don't worry if you don't know Franca IDL, you will learn it very fast.
@@ -189,6 +197,8 @@ Finally generate code (CommonAPI code with the commonapi-generator and CommonAPI
 ```
 
 If everything worked, the generated code will be in the new directory *src-gen*. The option *-sk* generates a default implementation of your interface instance in the service.
+
+<a name="step5"/>
 
 #### Step 5: Write the client and the service application
 
@@ -297,6 +307,8 @@ void HelloWorldStubImpl::sayHello(const std::shared_ptr<CommonAPI::ClientId> _cl
 ```
 
 If the function *sayHello* is called it gets the name (which is supposed to be the name of the developer of this application) and returns it with an added "Hello" in front. The return parameter is not directly the string as it is defined in the fidl-file; it is a standard function object with the return parameters as in-parameters. The reason for this is to provide the possibility to answer not synchronously in the implementation of this function but to delegate the answer to a different thread.
+
+<a name="step6"/>
 
 #### Step 6: Build and run
 
