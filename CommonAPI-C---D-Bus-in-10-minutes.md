@@ -112,7 +112,7 @@ $ cd dbus-1.10.10/
 I discarded the output in the console. Now apply the patches in the CommonAPI D-Bus source directory, e.g. for the patch capi-dbus-add-send-with-reply-set-notify.patch it looks like:
 
 ```bash
-<.>/dbus-1.10.10$ patch -p1 < ../common-api-dbus-runtime/src/dbus-patches/capi-dbus-add-send-with-reply-set-notify.patch
+for i in ../capicxx-dbus-runtime/src/dbus-patches/*.patch; do patch -p1 < $i; done
 patching file dbus/dbus-connection.c
 Hunk #1 succeeded at 3500 (offset 18 lines).
 patching file dbus/dbus-connection.h
@@ -212,7 +212,7 @@ Let's begin with the client. Create a new file *HelloWorldClient.cpp* with the e
 #include <string>
 #include <unistd.h>
 #include <CommonAPI/CommonAPI.hpp>
-#include <v1_0/commonapi/HelloWorldProxy.hpp>
+#include <v1/commonapi/HelloWorldProxy.hpp>
 
 using namespace v1_0::commonapi;
 
