@@ -275,7 +275,7 @@ At the end we need the stub implementation; we realize it by creating a stub-imp
 #ifndef HELLOWORLDSTUBIMPL_H_
 #define HELLOWORLDSTUBIMPL_H_
 #include <CommonAPI/CommonAPI.hpp>
-#include <v1_0/commonapi/HelloWorldStubDefault.hpp>
+#include <v1/commonapi/HelloWorldStubDefault.hpp>
 
 class HelloWorldStubImpl: public v1_0::commonapi::HelloWorldStubDefault {
 public:
@@ -320,12 +320,12 @@ cmake_minimum_required(VERSION 2.8)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pthread -std=c++0x")
 include_directories(
     src-gen
-    $ENV{RUNTIME_PATH}/capicxx-runtime/include
+    $ENV{RUNTIME_PATH}/capicxx-core-runtime/include
     $ENV{RUNTIME_PATH}/capicxx-dbus-runtime/include
     $ENV{DBUS_PATH}
 )
 link_directories(
-    $ENV{RUNTIME_PATH}/capicxx-runtime/build
+    $ENV{RUNTIME_PATH}/capicxx-core-runtime/build
     $ENV{RUNTIME_PATH}/capicxx-dbus-runtime/build
     $ENV{DBUS_PATH}/dbus/.libs
 )
