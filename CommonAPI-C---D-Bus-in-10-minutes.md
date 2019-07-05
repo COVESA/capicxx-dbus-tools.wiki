@@ -14,6 +14,9 @@
 
 The following description is tested with CommonAPI 3.1.10 and assumes that you use a standard Linux distribution (I tested it with Xubuntu 14.04) and that you have installed git and (CMake >=2.8). Please note that the  code generatores need the java 8 runtime environment.
 
+You may also want to install the following packages (debian/ubuntu names)
+```cmake cmake-qt-gui libexpat-dev expat default-jre```
+
 <a name="step2"/>
 
 #### Step 2: Build the CommonAPI Runtime Library
