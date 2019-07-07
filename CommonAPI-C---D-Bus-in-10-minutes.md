@@ -145,7 +145,7 @@ Now it is possible to build the CommonAPI runtime library. Please note that you 
 For the next step add the path to your D-Bus directory to the actual PKG_CONFIG_PATH environment variable, start CMake and call make as usual:
 
 ```bash
-<.>/capicxx-dbus-runtime/build$ export PKG_CONFIG_PATH="<my-dbus-path>/dbus-1.8.20"
+<.>/capicxx-dbus-runtime/build$ export PKG_CONFIG_PATH="<my-dbus-path>/dbus-1.10.10"
 <.>/capicxx-dbus-runtime/build$ cmake -DUSE_INSTALLED_COMMONAPI=OFF -DUSE_INSTALLED_DBUS=OFF ..
 <.>/capicxx-dbus-runtime/build$ make
 ```
