@@ -145,7 +145,18 @@ remote: Total 5108 (delta 34), reused 84 (delta 17), pack-reused 4998
 Receiving objects: 100% (5108/5108), 1.46 MiB | 2.23 MiB/s, done.
 Resolving deltas: 100% (3734/3734), done.
 ```
-The D-Bus runtime library cannot be built without further preparations. The reason is that CommonAPI-D-Bus doesn't use the standard libdbus library but needs a patched version. That means that you must first download, patch and build libdbus before the CommonAPI D-Bus runtime can be built. Let's start (3 of 10 minutes have already passed :simple_smile:). Get and unpack the actual libdbus library:
+The D-Bus runtime library cannot be built without further preparations. The reason is that CommonAPI-D-Bus doesn't use the standard libdbus library but needs a patched version. That means that you must first download, patch and build libdbus before the CommonAPI D-Bus runtime can be built. 
+
+>➡️It is recommended NOT TO USE ❌️ "sudo" when following the tutorials, especially for DBus, except when using "apt-get".
+>In case Ubuntu stops booting up, check in the journalctl, if you have any error messages related to dbus, example: "Failed to start D-Bus System Message Bus."
+>
+>Subject : A start job for unit dbus.service has failed     
+>
+>▶️Solution : Go into recovery mode, then root shell and then run the following command to purge the libdbus you've accidentally installed with "sudo make install": find /usr/local -iname '*dbus*' -exec rm -rv {}
+>
+>IF the above recovery mode does not work, then, the last option would be to reinstall UBUNTU
+
+Let's start (3 of 10 minutes have already passed :simple_smile:). Get and unpack the actual libdbus library:
 
 ```bash
 $ wget -N https://dbus.freedesktop.org/releases/dbus/dbus-1.12.16.tar.gz
